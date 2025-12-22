@@ -156,6 +156,83 @@ document.addEventListener("DOMContentLoaded", () => {
   }, 1000);
 
   /* =====================================================
+     STATS COUNTING ANIMATION
+  ===================================================== */
+
+  const statsSection = document.querySelector('.stats');
+  const statNumbers = document.querySelectorAll('.stat-number');
+
+  if (statsSection && statNumbers.length) {
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          statNumbers.forEach(stat => {
+            const target = parseFloat(stat.getAttribute('data-target'));
+            const originalText = stat.textContent;
+            const isPercentage = originalText.includes('%');
+            const hasK = originalText.includes('K+');
+            const hasM = originalText.includes('M+') || originalText.includes('M');
+
+            animateCount(stat, target, 2000, () => {
+              // Format the final display
+              if (hasM && target >= 1000000) {
+                stat.textContent = (target / 1000000).toFixed(0) + 'M' + (originalText.includes('+') ? '+' : '');
+              } else if (hasK && target >= 1000) {
+                stat.textContent = (target / 1000).toFixed(0) + 'K' + (originalText.includes('+') ? '+' : '');
+              } else if (isPercentage) {
+                stat.textContent = target.toFixed(1) + '%';
+              } else {
+                stat.textContent = target.toLocaleString();
+              }
+            });
+          });
+          statsObserver.unobserve(statsSection);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    statsObserver.observe(statsSection);
+  }
+
+  function animateCount(element, target, duration, callback) {
+    const start = 0;
+    const startTime = performance.now();
+
+    function update(currentTime) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+
+      // Easing function for smooth animation
+      const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+      const current = start + (target - start) * easeOutQuart;
+
+      // Format display during animation
+      const originalText = element.textContent;
+      const isPercentage = originalText.includes('%');
+      const hasK = originalText.includes('K+');
+      const hasM = originalText.includes('M+') || originalText.includes('M');
+
+      if (hasM && target >= 1000000) {
+        element.textContent = (current / 1000000).toFixed(1) + 'M' + (originalText.includes('+') ? '+' : '');
+      } else if (hasK && target >= 1000) {
+        element.textContent = (current / 1000).toFixed(1) + 'K' + (originalText.includes('+') ? '+' : '');
+      } else if (isPercentage) {
+        element.textContent = current.toFixed(1) + '%';
+      } else {
+        element.textContent = Math.floor(current).toLocaleString();
+      }
+
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      } else {
+        if (callback) callback();
+      }
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  /* =====================================================
      PREMIUM PARALLAX FLOAT TILES
   ===================================================== */
 
