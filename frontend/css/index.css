@@ -86,6 +86,10 @@
     padding: 8px 18px;
     border-radius: 999px;
     background: rgba(63,255,216,0.1);
+    font-family: Inter, system-ui, -apple-system,
+               "Apple Color Emoji",
+               "Segoe UI Emoji",
+               "Noto Color Emoji", sans-serif;
     border: 1px solid rgba(63,255,216,0.3);
   }
   
@@ -315,6 +319,10 @@
     margin-bottom: 28px;
     font-size: 14px;
     backdrop-filter: blur(8px);
+    font-family: Inter, system-ui, -apple-system,
+               "Apple Color Emoji",
+               "Segoe UI Emoji",
+               "Noto Color Emoji", sans-serif;
   }
   
   /* MAIN HEADING */
@@ -3476,19 +3484,37 @@
   position: absolute;
   inset: 0;
   border-radius: 18px;
-  padding: 1.5px;
+  padding: 3px;
   background: linear-gradient(
     135deg,
     #00fff0,
     #7c7cff,
-    #b06cff
+    #b06cff,
+    #ff6b6b,
+    #ffd93d,
+    #00fff0
   );
+  background-size: 400% 400%;
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
+  animation: rotateBorder 3s linear infinite;
+}
+
+/* ROTATING BORDER ANIMATION */
+@keyframes rotateBorder {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 /* NUMBER */
@@ -3609,4 +3635,39 @@
     gap: 14px;
     align-items: center;
   }
+}
+
+
+/* ===============================
+   TYPING PILLS – OVERRIDE REVEAL
+================================ */
+
+/* Pills must NOT use scroll-reveal */
+.pill,
+.features-pill,
+.ai-tag,
+.cap-pill,
+.wp-pill {
+  font-family: Inter, system-ui, -apple-system,
+               "Apple Color Emoji",
+               "Segoe UI Emoji",
+               "Noto Color Emoji", sans-serif;
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+  white-space: nowrap;
+}
+
+/* Cursor */
+.typing-cursor {
+  display: inline-block;
+  margin-left: 6px;
+  font-weight: 600;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
 }
