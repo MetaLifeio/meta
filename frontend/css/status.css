@@ -163,6 +163,9 @@ body {
   background: linear-gradient(135deg, #38bdf8, var(--primary));
 }
 
+/* ================= BUTTON TEXT (desktop hidden, mobile visible) ================= */
+/* Hide the text by default (desktop) using high-specificity selector */
+
 /* ================= STATUS RESULT ================= */
 .status-result {
   margin-top: 30px;
@@ -303,7 +306,7 @@ body {
 
 /* ================= LOGO ================= */
 .logo-area {
-  position: relative;
+  position: fixed;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -322,7 +325,6 @@ body {
   width: 38px;
   height: 38px;
   z-index: 1;
-  animation: float 3s ease-in-out infinite;
 }
 
 .logo-text {
@@ -1282,7 +1284,7 @@ body {
   position: relative;
 }
 
-.logo-img {
+.logo-immg {
   width: 46px;
   height: 46px;
   border-radius: 50%;
@@ -1970,5 +1972,24 @@ body {
 
   #nav-toggle:checked ~ .nav-links {
     display: flex;
+  }
+}
+
+
+/* DESKTOP DEFAULT — HIDE TEXT */
+#checkStatusBtn .text {
+  display: none;
+}
+
+/* MOBILE — SHOW TEXT */
+@media (max-width: 768px) {
+  #checkStatusBtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  #checkStatusBtn .text {
+    display: inline;
   }
 }
