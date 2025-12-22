@@ -48,7 +48,7 @@ function loadSupport() {
     <section class="support">
 
       <div class="card conversations">
-        <h3>💬 Conversations</h3>
+        <h3><i class="fas fa-comments"></i> Conversations</h3>
         <div id="conversationList"></div>
       </div>
 
@@ -56,7 +56,7 @@ function loadSupport() {
         <h3>Select a conversation</h3>
 
         <div class="chat-empty">
-          💬
+          <i class="fas fa-comments"></i>
           <p>Select a conversation to view messages</p>
         </div>
       </div>

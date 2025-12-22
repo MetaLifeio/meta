@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
     inputBox.focus();
 
     if (chatBody.children.length === 0) {
-      botMessage("🤖 Hi! Please enter your Booking ID to continue.");
+      botMessage("<i class='fas fa-robot'></i> Hi! Please enter your Booking ID to continue.");
     }
   };
 
@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function addMessage(text, sender) {
     const msg = document.createElement("div");
     msg.className = `chat-msg ${sender}`;
-    msg.textContent = text;
+    msg.innerHTML = text;
     chatBody.appendChild(msg);
     chatBody.scrollTop = chatBody.scrollHeight;
   }
