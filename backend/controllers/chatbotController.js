@@ -65,17 +65,39 @@
 
 
 exports.chatbotReply = async (req, res) => {
-  const { message, bookingId } = req.body;
+  const { message } = req.body;
 
-  // 1️⃣ Require booking ID first
-  if (!bookingId) {
+  // Normalize message
+  const msg = message?.trim().toUpperCase();
+
+  /* ===============================
+     STEP 0: Initial welcome handled by frontend
+  =============================== */
+
+  /* ===============================
+     STEP 1: Option selection
+  =============================== */
+  if (msg === "BOOKING") {
     return res.json({
-      reply: "Please enter your Booking ID to continue."
+      reply: "🔐 Please enter your Booking ID (example: CRYPTO-XXXXXX)"
     });
   }
 
-  // 2️⃣ Booking ID just entered
-  if (message === bookingId) {
+  if (msg === "EMAIL") {
+    return res.json({
+      reply:
+        "📧 Please enter your Email address.\nOur support team will contact you shortly.",
+      end: true
+    });
+  }
+
+  /* ===============================
+     STEP 2: Detect Booking ID
+  =============================== */
+  const match = msg?.match(/CRYPTO-\w+/);
+  if (match) {
+    const bookingId = match[0];
+
     return res.json({
       reply: `✅ Booking ID verified: ${bookingId}\n\nWhat would you like to do?`,
       options: [
@@ -85,8 +107,10 @@ exports.chatbotReply = async (req, res) => {
     });
   }
 
-  // 3️⃣ Any option clicked → handover
-  if (message === "CHECK_STATUS" || message === "SUPPORT") {
+  /* ===============================
+     STEP 3: Final actions
+  =============================== */
+  if (msg === "CHECK_STATUS" || msg === "SUPPORT") {
     return res.json({
       reply:
         "📨 Your request has been sent to our support team.\n⏳ We’ll update you shortly.",
@@ -94,8 +118,10 @@ exports.chatbotReply = async (req, res) => {
     });
   }
 
-  // fallback
+  /* ===============================
+     FALLBACK
+  =============================== */
   return res.json({
-    reply: "Please choose one of the options above."
+    reply: "Please select one of the options above."
   });
 };

@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* =====================
      CONFIG
   ===================== */
-  const API_BASE = "https://crypto-pro-1.onrender.com";
+  const API_BASE = "";
 
   /* =====================
      STATE
@@ -28,15 +28,70 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const amountInput = document.getElementById("purchaseAmount");
   const presetButtons = document.querySelectorAll(".amount-presets button");
+  const steps = document.querySelectorAll(".step");
+  const MIN_AMOUNT = 200;
+  const MAX_AMOUNT = 15000;
+
+  function setActiveStep(stepIndex) {
+  steps.forEach((s, i) => {
+    s.classList.toggle("active", i === stepIndex);
+  });
+}
+
+  amountInput.addEventListener("input", () => {
+  const value = Number(amountInput.value);
+
+  if (!value || value < MIN_AMOUNT || value > MAX_AMOUNT) {
+    amountInput.classList.add("invalid");
+    continueBtn.disabled = true;
+    continueBtn.style.opacity = "0.5";
+    continueBtn.style.cursor = "not-allowed";
+  } else {
+    amountInput.classList.remove("invalid");
+    continueBtn.disabled = false;
+    continueBtn.style.opacity = "1";
+    continueBtn.style.cursor = "pointer";
+  }
+});
+
+
+// Disable continue initially
+continueBtn.disabled = true;
+continueBtn.style.opacity = "0.5";
+
 
   /* =====================
      PRESET BUTTONS
   ===================== */
   presetButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      amountInput.value = btn.dataset.value;
-    });
+  btn.addEventListener("click", () => {
+    amountInput.value = btn.dataset.value;
+    validateAmountUI();
   });
+});
+
+/* =====================
+     AMOUNT VALIDATION
+  ===================== */
+  function validateAmountUI() {
+  const value = Number(amountInput.value);
+
+  if (!value || value < 200 || value > 15000) {
+    amountInput.style.border = "2px solid #ef4444";
+    continueBtn.disabled = true;
+    continueBtn.style.opacity = "0.5";
+    continueBtn.style.cursor = "not-allowed";
+    return false;
+  } else {
+    amountInput.style.border = "";
+    continueBtn.disabled = false;
+    continueBtn.style.opacity = "1";
+    continueBtn.style.cursor = "pointer";
+    return true;
+  }
+}
+
+amountInput.addEventListener("input", validateAmountUI);
 
   /* =====================
      GO TO STEP 2
@@ -44,13 +99,14 @@ document.addEventListener("DOMContentLoaded", () => {
   continueBtn.addEventListener("click", () => {
     amount = Number(amountInput.value);
 
-    if (!amount || amount < 200 || amount > 15000) {
-      alert("Please enter an amount between $200 and $15,000");
-      return;
-    }
+    if (!validateAmountUI()) return;
 
     step1.classList.remove("active");
     step2.classList.add("active");
+    setActiveStep(1);
+    steps[0].classList.remove("active"); // remove highlight from 1
+    steps[1].classList.add("active");    // highlight 2
+
   });
 
   /* =====================
@@ -87,15 +143,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
     step2.classList.remove("active");
     step3.classList.add("active");
+    setActiveStep(2);
+    steps[1].classList.remove("active"); // remove highlight from 2
+    steps[2].classList.add("active");    // highlight 3
+
   });
 
   /* =====================
      BACK TO STEP 2
   ===================== */
   backBtn.addEventListener("click", () => {
-    step3.classList.remove("active");
-    step2.classList.add("active");
+  step3.classList.remove("active");
+  step2.classList.add("active");
+  setActiveStep(1);
+  steps[2].classList.remove("active"); // remove highlight from 3
+  steps[1].classList.add("active");    // highlight 2
+
   });
+
+  const backToStep1 = document.getElementById("backToStep1");
+
+if (backToStep1) {
+  backToStep1.addEventListener("click", () => {
+    step2.classList.remove("active");
+    step1.classList.add("active");
+    setActiveStep(0);
+  });
+}
 
   /* =====================
      FINAL CONFIRM → API CALL

@@ -10,12 +10,27 @@
 <body>
 
 <header class="navbar">
-  <div class="logo">MetaLife Ai</div>
-  <nav>
+  <div class="logo-area">
+ <img src="assets/logo2metaa.png" alt="MetaCoins AI" class="logo-img">
+    <span class="logo-text">Metalife <b>Ai</b></span>
+  </div>
+ <!-- TOGGLE MUST COME BEFORE NAV -->
+  <input type="checkbox" id="nav-toggle">
+
+  <nav class="nav-links">
     <a href="index.html">Home</a>
     <a class="active">Book Now</a>
     <a href="status.html">Check Status</a>
+    <!--<a class="mobile-admin">Admin</a> -->
   </nav>
+
+  <!-- HAMBURGER LABEL MUST TARGET CHECKBOX -->
+  <label for="nav-toggle" class="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </label>
+
 </header>
 
 <section class="booking">
@@ -82,6 +97,8 @@
         placeholder="Telegram ID (e.g. @username)"
         required
       >
+        <button type="button" id="backToStep1" class="continue" style="background:#fff;color:#000;border:1px solid #ddd">
+       ← Back</button>
 
       <button type="submit">Continue →</button>
     </form>

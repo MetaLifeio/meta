@@ -27,6 +27,8 @@ app.use(cors({
     "https://frone.netlify.app",
     "http://localhost:5500",
     "http://127.0.0.1:5500",
+    "http://localhost:5001",
+    "https://metalifeai.com",
     "http://localhost:3000"
   ],
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
@@ -79,3 +81,4 @@ const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`✅ Server running on port ${PORT}`);
 });
+

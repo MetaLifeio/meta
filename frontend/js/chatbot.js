@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-  const API = "http://localhost:5000/api/chat/chat";
+ const API = "http://localhost:5001/api/chat/chat";
 
   const fab = document.getElementById("chat-fab");
   const panel = document.getElementById("chat-panel");
@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const inputBox = document.getElementById("chat-input");
   const sendBtn = document.getElementById("chat-send");
 
-  // Safety check (prevents crashes on pages without chatbot)
+  // Safety check
   if (!fab || !panel || !chatBody || !inputBox || !sendBtn) {
     console.warn("Chatbot not initialized on this page");
     return;
@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let bookingId = null;
   let chatEnded = false;
+  let mode = null; // "BOOKING" | "EMAIL"
 
   /* ================= OPEN / CLOSE ================= */
   fab.onclick = () => {
@@ -25,7 +26,17 @@ document.addEventListener("DOMContentLoaded", () => {
     inputBox.focus();
 
     if (chatBody.children.length === 0) {
-      botMessage("<i class='fas fa-robot'></i> Hi! Please enter your Booking ID to continue.");
+      botMessage(`
+        <strong>Welcome to MetaLife AI 🤖✨</strong><br><br>
+        To assist you quickly, choose an option:<br><br>
+        1️⃣ Booking ID<br>
+        2️⃣ Email (if you don't have a booking)
+      `);
+
+      showOptions([
+        { label: "Booking ID", value: "BOOKING" },
+        { label: "Email", value: "EMAIL" }
+      ]);
     }
   };
 
@@ -33,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
     panel.style.display = "none";
   };
 
-  sendBtn.onclick = sendMessage;
+  sendBtn.onclick = () => sendMessage();
   inputBox.addEventListener("keypress", e => {
     if (e.key === "Enter") sendMessage();
   });
@@ -71,7 +82,14 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.textContent = opt.label;
 
       btn.onclick = () => {
-        userMessage(opt.label);     // show readable label
+        userMessage(opt.label);
+
+        // ✅ SET MODE CORRECTLY
+        if (opt.value === "BOOKING" || opt.value === "EMAIL") {
+          mode = opt.value;
+          bookingId = null;
+        }
+
         sendMessage(opt.value, true);
       };
 
@@ -81,27 +99,6 @@ document.addEventListener("DOMContentLoaded", () => {
     chatBody.appendChild(wrap);
     chatBody.scrollTop = chatBody.scrollHeight;
   }
-
-
-  function showTyping() {
-  const t = document.createElement("div");
-  t.className = "typing";
-  t.id = "typing";
-  t.innerHTML = "<span></span><span></span><span></span>";
-  chatBody.appendChild(t);
-  chatBody.scrollTop = chatBody.scrollHeight;
-}
-
-function hideTyping() {
-  document.getElementById("typing")?.remove();
-}
-
-
-
-
-
-
-
 
   /* ================= SEND MESSAGE ================= */
   async function sendMessage(customText = null, isOption = false) {
@@ -116,8 +113,8 @@ function hideTyping() {
 
     inputBox.value = "";
 
-    // Capture booking ID once
-    if (!bookingId) {
+    // ✅ Capture booking ID ONLY in booking mode
+    if (mode === "BOOKING" && !bookingId) {
       const match = text.match(/CRYPTO-\w+/i);
       if (match) {
         bookingId = match[0].toUpperCase();
@@ -125,13 +122,17 @@ function hideTyping() {
     }
 
     try {
+      const payload = { message: text };
+
+      // ✅ Send bookingId ONLY if it exists
+      if (bookingId) {
+        payload.bookingId = bookingId;
+      }
+
       const res = await fetch(API, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: text,
-          bookingId: bookingId
-        })
+        body: JSON.stringify(payload)
       });
 
       const data = await res.json();
@@ -153,10 +154,6 @@ function hideTyping() {
     } catch (err) {
       botMessage("⚠️ Unable to connect to support. Please try again later.");
     }
-    showTyping();
-// after fetch response
-    hideTyping();
-
   }
 
 });

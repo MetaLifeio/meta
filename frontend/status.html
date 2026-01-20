@@ -10,34 +10,29 @@
 </head>
 <body>
 
-
-
-
-
 <!-- ================= NAVBAR ================= -->
 <header class="navbar">
   <div class="logo-area">
-    <span class="logo-glow"></span>
-    <img src="assets/logo2metaa.jpg" alt="CryptoSA Logo" class="logo-img">
-    <span class="logo-text">MetaLife <b>AI</b></span>
+ <img src="assets/logo2metaa.png" alt="MetaCoins AI" class="logo-img">
+    <span class="logo-text">Metalife <b>Ai</b></span>
   </div>
 
-
-
-  <!-- Mobile toggle -->
+  <!-- TOGGLE MUST COME BEFORE NAV -->
   <input type="checkbox" id="nav-toggle">
-
-  <label for="nav-toggle" class="hamburger">
-    <span></span>
-    <span></span>
-    <span></span>
-  </label>
 
   <nav class="nav-links">
     <a href="index.html">Home</a>
     <a href="book.html">Book Now</a>
     <a class="active">Check Status</a>
+    <!--<a class="mobile-admin">Admin</a> -->
   </nav>
+
+  <!-- HAMBURGER LABEL MUST TARGET CHECKBOX -->
+  <label for="nav-toggle" class="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </label>
 
 </header>
 
@@ -65,44 +60,11 @@
     />
     <button id="checkStatusBtn">
       <span class="emoji"><i class="fas fa-search"></i></span>
-      <span class="text">Check</span>
     </button>
   </div>
 
   <div id="statusResult" class="status-result"></div>
 </section>
-
-
-<!-- ================= FOOTER ================= -->
-<footer class="footer">
-  <div class="footer-grid">
-    <div>
-      <h3>MetaLife Ai</h3>
-      <p>
-        Your trusted partner for cryptocurrency services.
-      </p>
-      <span class="badge">MetaCoins Ai Regulatory Compliant</span>
-    </div>
-
-    <div>
-      <h4>Quick Links</h4>
-      <a>Book Now</a>
-      <a>Check Status</a>
-      <a>Admin Portal</a>
-    </div>
-
-    <div>
-      <h4>Contact</h4>
-      <p>support@cryptosa.sa</p>
-      <p>+966 XX XXX XXXX</p>
-      <p>Riyadh, Saudi Arabia</p>
-    </div>
-  </div>
-
-  <p class="copyright">
-    ©️ 2025 MetaLife AI. All rights reserved.
-  </p>
-</footer>
 
 <script src="js/status.js"></script>
 
@@ -128,10 +90,6 @@
 <link rel="stylesheet" href="css/chatbot.css">
 <script src="js/chatbot.js"></script>
 <!-- ===== CHATBOT END ===== -->
-
-
-
-
 
 </body>
 </html>

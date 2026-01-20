@@ -1,128 +1,3 @@
-// // ===============================
-// // ELEMENTS
-// // ===============================
-// const convoList = document.querySelector(".conversations");
-// const chatBox = document.querySelector(".chat");
-
-// // ===============================
-// // LOAD ALL CONVERSATIONS (ADMIN)
-// // ===============================
-// async function loadConversations() {
-//   try {
-//     const res = await fetch("http://localhost:5000/api/support");
-//     const data = await res.json();
-
-//     // Reset conversations panel
-//     convoList.innerHTML = `<h3>💬 Conversations</h3>`;
-
-//     // No conversations
-//     if (!data || data.length === 0) {
-//       convoList.innerHTML += `
-//         <div class="empty">No support conversations yet</div>
-//       `;
-//       chatBox.innerHTML = `
-//         <h3>Select a conversation</h3>
-//         <div class="chat-empty">
-//           💬
-//           <p>Select a conversation to view messages</p>
-//         </div>
-//       `;
-//       return;
-//     }
-
-//     // Render conversation list
-//     data.forEach(convo => {
-//       const item = document.createElement("div");
-//       item.className = "conversation-item";
-//       item.innerHTML = `
-//         <strong>Booking ID:</strong> ${convo.bookingId}<br/>
-//         <small>Status: ${convo.status || "open"}</small>
-//       `;
-
-//       item.addEventListener("click", () => openConversation(convo));
-//       convoList.appendChild(item);
-//     });
-
-//   } catch (err) {
-//     console.error("Error loading conversations:", err);
-//     convoList.innerHTML += `<div class="empty">Failed to load conversations</div>`;
-//   }
-// }
-
-// // ===============================
-// // OPEN SINGLE CONVERSATION
-// // ===============================
-// function openConversation(convo) {
-//   chatBox.innerHTML = `
-//     <h3>Booking ID: ${convo.bookingId}</h3>
-
-//     <div class="messages">
-//       ${
-//         convo.messages.length === 0
-//           ? `<p class="empty">No messages yet</p>`
-//           : convo.messages.map(m => `
-//               <div class="msg ${m.sender}">
-//                 <b>${m.sender === "admin" ? "Admin" : "User"}:</b>
-//                 ${m.text}
-//               </div>
-//             `).join("")
-//       }
-//     </div>
-
-//     <div class="reply">
-//       <input
-//         type="text"
-//         id="replyText"
-//         placeholder="Type your reply..."
-//       />
-//       <button onclick="sendReply('${convo.bookingId}')">
-//         Send
-//       </button>
-//     </div>
-//   `;
-// }
-
-// // ===============================
-// // SEND ADMIN REPLY
-// // ===============================
-// async function sendReply(bookingId) {
-//   const input = document.getElementById("replyText");
-//   const text = input.value.trim();
-
-//   if (!text) {
-//     alert("Reply cannot be empty");
-//     return;
-//   }
-
-//   try {
-//     const res = await fetch("http://localhost:5000/api/support/reply", {
-//       method: "POST",
-//       headers: {
-//         "Content-Type": "application/json"
-//       },
-//       body: JSON.stringify({ bookingId, text })
-//     });
-
-//     const data = await res.json();
-
-//     if (!data.success) {
-//       alert("Failed to send reply");
-//       return;
-//     }
-
-//     input.value = "";
-//     loadConversations(); // reload after reply
-
-//   } catch (err) {
-//     console.error("Reply error:", err);
-//     alert("Server error while sending reply");
-//   }
-// }
-
-
-// ===============================
-// TOKEN HELPER
-// ===============================
 function getAdminToken() {
   const token = localStorage.getItem("adminToken");
   if (!token) {
@@ -132,21 +7,15 @@ function getAdminToken() {
   return token;
 }
 
-// ===============================
-// ELEMENT REFERENCES
-// ===============================
 const convoList = document.getElementById("conversationList");
 const chatBox = () => document.querySelector(".chat");
 
-// ===============================
-// LOAD ALL CONVERSATIONS (ADMIN)
-// ===============================
 async function loadConversations() {
   try {
     const token = getAdminToken();
     if (!token) return;
 
-    const res = await fetch("/api/support", {
+    const res = await fetch("http://localhost:5001/api/support", {
       headers: {
         Authorization: `Bearer ${token}`
       }
@@ -159,7 +28,6 @@ async function loadConversations() {
     const data = await res.json();
     convoList.innerHTML = "";
 
-    // No conversations
     if (!data || data.length === 0) {
       convoList.innerHTML = `
         <div class="empty">No support conversations yet</div>
@@ -167,7 +35,6 @@ async function loadConversations() {
       return;
     }
 
-    // Render conversations
     data.forEach(convo => {
       const div = document.createElement("div");
       div.className = "conversation-item";
@@ -188,9 +55,6 @@ async function loadConversations() {
   }
 }
 
-// ===============================
-// OPEN A CONVERSATION
-// ===============================
 function openConversation(convo) {
   chatBox().innerHTML = `
     <h3>Booking ID: ${convo.bookingId}</h3>
@@ -215,9 +79,6 @@ function openConversation(convo) {
   `;
 }
 
-// ===============================
-// SEND ADMIN REPLY
-// ===============================
 async function sendReply(bookingId) {
   const input = document.getElementById("replyText");
   const text = input.value.trim();
@@ -228,7 +89,7 @@ async function sendReply(bookingId) {
     const token = getAdminToken();
     if (!token) return;
 
-    const res = await fetch("/api/support/reply", {
+    const res = await fetch("http://localhost:5001/api/support/reply", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -242,7 +103,7 @@ async function sendReply(bookingId) {
     }
 
     input.value = "";
-    loadConversations(); // reload list
+    loadConversations();
 
   } catch (err) {
     console.error("Reply error:", err);
@@ -250,7 +111,4 @@ async function sendReply(bookingId) {
   }
 }
 
-// ===============================
-// INIT
-// ===============================
 loadConversations();

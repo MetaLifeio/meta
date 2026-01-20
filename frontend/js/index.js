@@ -138,22 +138,55 @@ document.addEventListener("DOMContentLoaded", () => {
      COUNTDOWN TIMER
   ===================================================== */
 
-  let total = 3 * 24 * 60 * 60 + 3 * 60 * 60 + 29 * 60 + 55;
+  /* =====================================================
+   COUNTDOWN TIMER - 7 DAYS FIXED
+===================================================== */
 
-  setInterval(() => {
-    if (total <= 0) return;
-    total--;
+function startFixedCountdown() {
+  // وقت الانتهاء الثابت: 7 أيام من تاريخ محدد
+  // قم بتغيير التاريخ هنا حسب احتياجاتك
+  const FIXED_END_DATE = new Date('2026-01-28T20:00:00').getTime();
 
-    const d = Math.floor(total / 86400);
-    const h = Math.floor((total % 86400) / 3600);
-    const m = Math.floor((total % 3600) / 60);
-    const s = total % 60;
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = FIXED_END_DATE - now;
+    
+    // إذا انتهى الوقت، إظهار 0
+    if (distance < 0) {
+      document.getElementById('d').textContent = '00';
+      document.getElementById('h').textContent = '00';
+      document.getElementById('m').textContent = '00';
+      document.getElementById('s').textContent = '00';
+      
+      // تحديث نص العرض إذا انتهى
+      const pillElement = document.querySelector('.pill');
+      if (pillElement) {
+        pillElement.textContent = 'Pre-Sale Ended · Thank You';
+        pillElement.style.backgroundColor = '#ff4757';
+      }
+      return;
+    }
+    
+    // حساب الأيام، الساعات، الدقائق، الثواني
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    
+    // عرض القيم مع إضافة صفر أمام الأرقام المفردة
+    document.getElementById('d').textContent = days.toString().padStart(2, '0');
+    document.getElementById('h').textContent = hours.toString().padStart(2, '0');
+    document.getElementById('m').textContent = minutes.toString().padStart(2, '0');
+    document.getElementById('s').textContent = seconds.toString().padStart(2, '0');
+  }
+  
+  // تحديث العد كل ثانية
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+}
 
-    document.getElementById("d").textContent = String(d).padStart(2, "0");
-    document.getElementById("h").textContent = String(h).padStart(2, "0");
-    document.getElementById("m").textContent = String(m).padStart(2, "0");
-    document.getElementById("s").textContent = String(s).padStart(2, "0");
-  }, 1000);
+// بدء العد التنازلي
+startFixedCountdown();
 
   /* =====================================================
      STATS COUNTING ANIMATION
